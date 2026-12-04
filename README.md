@@ -21,28 +21,65 @@ The rendered documentation can be found here: [swiftpackageindex.com/mesqueeb/Mi
 
 ### MButton
 
-### visionOS
+#### Styles
 
-![](.github/mbutton_visionos.png)
+Choose from five button styles: primary, secondary, text, text primary and automatic.
 
-### iOS / iPadOS
+<table>
+  <thead>
+    <tr>
+      <th align="center">macOS</th>
+      <th align="center">iOS</th>
+      <th align="center">visionOS</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center" valign="top"><img src=".github/examples/MButton/Styles/macos.png" alt="MButton styles on macOS" width="240" /></td>
+      <td align="center" valign="top"><img src=".github/examples/MButton/Styles/ios.png" alt="MButton styles on iOS" width="240" /></td>
+      <td align="center" valign="top"><img src=".github/examples/MButton/Styles/visionos.png" alt="MButton styles on visionOS" width="240" /></td>
+    </tr>
+  </tbody>
+</table>
 
-![](.github/mbutton_ipad_light.png)
+#### Content
 
-![](.github/mbutton_ipad_dark.png)
+Use a text label, an icon, or both together.
 
-### macOS
+<table>
+  <thead>
+    <tr>
+      <th align="center">macOS</th>
+      <th align="center">iOS</th>
+      <th align="center">visionOS</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center" valign="top"><img src=".github/examples/MButton/Content/macos.png" alt="MButton content on macOS" width="240" /></td>
+      <td align="center" valign="top"><img src=".github/examples/MButton/Content/ios.png" alt="MButton content on iOS" width="240" /></td>
+      <td align="center" valign="top"><img src=".github/examples/MButton/Content/visionos.png" alt="MButton content on visionOS" width="240" /></td>
+    </tr>
+  </tbody>
+</table>
 
-![](.github/mbutton_macos_light.png)
+#### States
 
-![](.github/mbutton_macos_dark.png)
+Show normal, active, busy and disabled buttons. macOS and iOS also show hover; macOS additionally shows keyboard focus and pressed states.
 
-### MLink
-
-### visionOS
-
-![](.github/mlink_visionos.png)
-
-### iOS / iPadOS / macOS
-
-![](.github/mlink_macos.png)
+<table>
+  <thead>
+    <tr>
+      <th align="center">macOS</th>
+      <th align="center">iOS</th>
+      <th align="center">visionOS</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center" valign="top"><img src=".github/examples/MButton/States/macos.png" alt="MButton states on macOS" width="240" /></td>
+      <td align="center" valign="top"><img src=".github/examples/MButton/States/ios.png" alt="MButton states on iOS" width="240" /></td>
+      <td align="center" valign="top"><img src=".github/examples/MButton/States/visionos.png" alt="MButton states on visionOS" width="240" /></td>
+    </tr>
+  </tbody>
+</table>

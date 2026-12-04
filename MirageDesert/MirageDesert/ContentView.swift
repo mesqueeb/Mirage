@@ -3,7 +3,7 @@ import Mirage
 import AVFoundation
 
 public enum MirageComponent: String, Codable, CaseIterable, Identifiable, Hashable {
-  case MButton, MShareButton, MActionButtons, MLink, MHorizontalRule, Typography
+  case MButton, MSegmentedControl, MShareButton, MActionButtons, MLink, MHorizontalRule, Typography
   case spinnerStress = "Spinner Stress"
 
   public var id: String { self.rawValue }
@@ -62,6 +62,7 @@ struct ContentView: View {
             VStack {
               switch component {
               case .MButton: MButton_Examples(onTap: playMouseClick)
+              case .MSegmentedControl: MSegmentedControl_Examples()
               case .MShareButton: MShareButton_Examples()
               case .MActionButtons: MActionButtons_Examples(onTap: playMouseClick)
               case .MLink: MLink_Examples()
