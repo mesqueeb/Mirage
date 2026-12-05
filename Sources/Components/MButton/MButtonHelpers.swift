@@ -17,6 +17,8 @@ private let mButtonSizeModifier: CGFloat =
   case .macOS: 0.75
   }
 
+let mButtonCornerRadius: CGFloat = Space.sm * mButtonSizeModifier
+
 struct MButtonPresentation {
   let iconOnly: Bool
   let kind: ButtonKind
@@ -36,7 +38,7 @@ struct MButtonPresentation {
   }
   private var cornerRadius: CGFloat {
     switch labelKind {
-    case .labelAndIcon, .labelOnly: Space.sm * mButtonSizeModifier
+    case .labelAndIcon, .labelOnly: mButtonCornerRadius
     case .iconOnly: 9_999_999
     }
   }

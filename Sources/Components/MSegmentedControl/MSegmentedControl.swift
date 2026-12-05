@@ -42,7 +42,7 @@ public struct MSegmentedControl<Value: Hashable>: View {
         }
       }
       .padding(Space.xs)
-      .background(Color.primary.opacity(0.08), in: RoundedRectangle(cornerRadius: Space.md))
+      .background(Color.primary.opacity(0.08), in: RoundedRectangle(cornerRadius: mButtonCornerRadius + Space.xs))
       .accessibilityElement(children: .contain)
       .onChange(of: singleOptionToSelect, initial: true) { _, value in
         if let value { selection = value }
