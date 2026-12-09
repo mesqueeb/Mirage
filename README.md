@@ -10,12 +10,14 @@
 [![](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fmesqueeb%2FMirage%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/mesqueeb/Mirage)
 
 ```
-.package(url: "https://github.com/mesqueeb/Mirage", from: "0.10.0")
+.package(url: "https://github.com/mesqueeb/Mirage", from: "0.10.1")
 ```
 
 A SwiftUI component library.
 
 The rendered documentation can be found here: [swiftpackageindex.com/mesqueeb/Mirage/documentation](https://swiftpackageindex.com/mesqueeb/Mirage/documentation)
+
+See the [design pillars](DESIGN_PILLARS.md) for Mirage’s component design principles.
 
 ## Components
 
@@ -508,6 +510,27 @@ The typed binding controls which segment is selected.
       <td align="center" valign="top"><img src=".github/examples/MSegmentedControl/Selection/macos.png" alt="MSegmentedControl selection on macOS" width="240" /></td>
       <td align="center" valign="top"><img src=".github/examples/MSegmentedControl/Selection/ios.png" alt="MSegmentedControl selection on iOS" width="240" /></td>
       <td align="center" valign="top"><img src=".github/examples/MSegmentedControl/Selection/visionos.png" alt="MSegmentedControl selection on visionOS" width="240" /></td>
+    </tr>
+  </tbody>
+</table>
+
+#### States
+
+Compare enabled and disabled segments, a missing selection, and empty or single-option controls.
+
+<table>
+  <thead>
+    <tr>
+      <th align="center">macOS</th>
+      <th align="center">iOS</th>
+      <th align="center">visionOS</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center" valign="top"><img src=".github/examples/MSegmentedControl/States/macos.png" alt="MSegmentedControl states on macOS" width="240" /></td>
+      <td align="center" valign="top"><img src=".github/examples/MSegmentedControl/States/ios.png" alt="MSegmentedControl states on iOS" width="240" /></td>
+      <td align="center" valign="top"><img src=".github/examples/MSegmentedControl/States/visionos.png" alt="MSegmentedControl states on visionOS" width="240" /></td>
     </tr>
   </tbody>
 </table>
