@@ -15,10 +15,12 @@ public struct MSegmentedControl<Value: Hashable>: View {
 
   @Binding private var selection: Value
   private let options: [Option]
+  private let isDisabled: Bool
 
-  public init(selection: Binding<Value>, options: [Option]) {
+  public init(selection: Binding<Value>, options: [Option], isDisabled: Bool = false) {
     self._selection = selection
     self.options = options
+    self.isDisabled = isDisabled
   }
 
   private var singleOptionToSelect: Value? {
@@ -35,6 +37,7 @@ public struct MSegmentedControl<Value: Hashable>: View {
             action: { selection = option.value },
             kind: isSelected ? .primary : .text,
             label: option.label,
+            isDisabled: isDisabled,
             width: .infinity
           )
           .accessibilityLabel(Text(option.label))
