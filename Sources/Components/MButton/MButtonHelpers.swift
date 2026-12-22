@@ -28,11 +28,10 @@ struct MButtonPresentation {
   let isBusy: Bool
   let isDisabled: Bool
   let help: LocalizedStringResource?
-  let tint: Color?
+  let tint: AnyShapeStyle?
   let width: CGFloat?
   let height: CGFloat?
 
-  private var accentColor: Color { tint ?? Color.accentColor }
   private var labelKind: LabelKind {
     iconOnly ? .iconOnly : icon != nil ? .labelAndIcon : .labelOnly
   }
@@ -70,13 +69,11 @@ struct MButtonPresentation {
 
   @MainActor @ViewBuilder func label<Content: View>(
     spinnerRotation: Double,
-    isHovering: Bool,
     @ViewBuilder extraContent: () -> Content
   ) -> some View {
     HStack(alignment: .center) {
       if isBusy {
-        ProgressView().tint(kind.colorForeground(accentColor, isHovering: isHovering))
-          .progressViewStyle(.circular).controlSize(.small)
+        ProgressView().progressViewStyle(.circular).controlSize(.small)
           .scaleEffect(mButtonOS == .macOS ? 1 : 1.25).rotationEffect(.degrees(spinnerRotation))
           .frame(width: minWidthHeight, height: minWidthHeight)  //
       } else if let icon {
@@ -116,15 +113,12 @@ struct MButtonPresentation {
           modifier: mButtonOS == .visionOS ? -12 : 0
         )
     }
-    .mButtonColorModifiers(kind, accentColor, isHovering: isHovering.wrappedValue && !isDisabled)
+    .mButtonColorModifiers(kind, isHovering: isHovering.wrappedValue && !isDisabled)
     .if(kind != .automatic) { view in
       view.clipShape(RoundedRectangle(cornerRadius: cornerRadius))
-        .activeOutline(
-          isActive,
-          accentColor,
-          shape: RoundedRectangle(cornerRadius: cornerRadius + 2)
-        )
+        .activeOutline(isActive, shape: RoundedRectangle(cornerRadius: cornerRadius + 2))
     }
+    .mButtonTint(tint)
     .onHover { hovering in withAnimation { isHovering.wrappedValue = hovering } }  //
     #if os(macOS)
       .opacity(isDisabled ? 0.8 : 1)
@@ -163,17 +157,23 @@ struct MButtonPresentation {
     }
   }
 
+  @ViewBuilder fileprivate func mButtonTint(_ tint: AnyShapeStyle?) -> some View {
+    if let tint { self.tint(tint) } else { self }
+  }
+
   @ViewBuilder fileprivate func mButtonColorModifiers(
     _ kind: ButtonKind,
-    _ accentColor: Color,
     isHovering: Bool
   ) -> some View {
+    let foreground = kind.colorForeground(.tint, isHovering: isHovering)
     switch kind {
-    case .primary, .secondary, .text, .textPrimary:
-      self.foregroundStyle(kind.colorForeground(accentColor, isHovering: isHovering))
-        .tint(kind.colorForeground(accentColor, isHovering: isHovering))
-        .background(kind.colorBackground(accentColor, isHovering: isHovering))
-    case .automatic: self.tint(kind.colorForeground(accentColor, isHovering: isHovering))
+    case .primary, .secondary, .text:
+      self.foregroundStyle(foreground).tint(foreground)
+        .background(kind.colorBackground(.tint, isHovering: isHovering))
+    case .textPrimary:
+      // Setting the inherited tint as its own source can recurse in native progress indicators.
+      self.foregroundStyle(foreground)
+    case .automatic: self
     }
   }
 

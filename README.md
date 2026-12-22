@@ -214,7 +214,7 @@ Use SF Symbols, rotations and horizontal mirroring.
 
 #### Tint
 
-Override the default accent color.
+Inherit a tint or override it with a color or gradient.
 
 <table>
   <thead>
@@ -602,7 +602,7 @@ Show normal, active and disabled share buttons.
 
 #### Tint
 
-Customize the accent color of a share button.
+Inherit a tint or override it with a color or gradient.
 
 <table>
   <thead>

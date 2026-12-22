@@ -19,7 +19,7 @@ public struct MShareButton<
   let isActive: Bool
   let isDisabled: Bool
   let help: LocalizedStringResource?
-  let tint: Color?
+  let tint: (any ShapeStyle)?
   let width: CGFloat?
   let height: CGFloat?
   let extraContent: () -> Content
@@ -37,7 +37,7 @@ public struct MShareButton<
     isActive: Bool = false,
     isDisabled: Bool = false,
     help: LocalizedStringResource? = nil,
-    tint: Color? = nil,
+    tint: (any ShapeStyle)? = nil,
     width: CGFloat? = nil,
     height: CGFloat? = nil,
     @ViewBuilder extraContent: @escaping () -> Content = { EmptyView() }
@@ -72,7 +72,7 @@ public struct MShareButton<
       isBusy: false,
       isDisabled: isDisabled,
       help: help,
-      tint: tint,
+      tint: tint.map { AnyShapeStyle($0) },
       width: width,
       height: height
     )
@@ -81,7 +81,7 @@ public struct MShareButton<
   public var body: some View {
     if isShown {
       ShareLink(item: item, subject: subject, message: message, preview: preview) {
-        presentation.label(spinnerRotation: 0, isHovering: isHovering, extraContent: extraContent)
+        presentation.label(spinnerRotation: 0, extraContent: extraContent)
       }
       .disabled(isDisabled).mButtonAppearance(presentation, isHovering: $isHovering)
     } else {

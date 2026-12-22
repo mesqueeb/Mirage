@@ -3,31 +3,31 @@ import SwiftUI
 public enum ButtonKind: String, Codable, Sendable {
   case primary, secondary, text, textPrimary, automatic
 
-  public func colorForeground(_ accentColor: Color, isHovering: Bool) -> Color {
+  public func colorForeground(_ tint: some ShapeStyle, isHovering: Bool) -> AnyShapeStyle {
     switch self {
-    case .primary: .white
-    case .secondary: .primary
-    case .text: .primary.opacity(isHovering ? 0.8 : 1)
+    case .primary: AnyShapeStyle(.white)
+    case .secondary: AnyShapeStyle(.primary)
+    case .text: AnyShapeStyle(Color.primary.opacity(isHovering ? 0.8 : 1))
     case .textPrimary:
       #if os(visionOS)
-        (Color.primary).opacity(isHovering ? 0.8 : 1)
+        AnyShapeStyle(Color.primary.opacity(isHovering ? 0.8 : 1))
       #else
-        (accentColor).opacity(isHovering ? 0.8 : 1)
+        AnyShapeStyle(tint.opacity(isHovering ? 0.8 : 1))
       #endif
-    case .automatic: accentColor
+    case .automatic: AnyShapeStyle(tint)
     }
   }
 
-  public func colorBackground(_ accentColor: Color, isHovering: Bool) -> Color {
+  public func colorBackground(_ tint: some ShapeStyle, isHovering: Bool) -> AnyShapeStyle {
     switch self {
-    case .primary: accentColor.opacity(isHovering ? 0.8 : 1)
+    case .primary: AnyShapeStyle(tint.opacity(isHovering ? 0.8 : 1))
     case .secondary:
       #if os(visionOS)
-        accentColor.opacity(0.4)
+        AnyShapeStyle(tint.opacity(0.4))
       #else
-        accentColor.opacity(isHovering ? 0.35 : 0.2)
+        AnyShapeStyle(tint.opacity(isHovering ? 0.35 : 0.2))
       #endif
-    case .text, .textPrimary, .automatic: .clear
+    case .text, .textPrimary, .automatic: AnyShapeStyle(.clear)
     }
   }
 }
@@ -48,7 +48,7 @@ public struct MButton<Content: View>: View {
   let isBusy: Bool
   let isDisabled: Bool
   let help: LocalizedStringResource?
-  let tint: SwiftUI.Color?
+  let tint: (any ShapeStyle)?
   let width: CGFloat?
   let height: CGFloat?
   let extraContent: () -> Content
@@ -64,7 +64,7 @@ public struct MButton<Content: View>: View {
     isBusy: Bool = false,
     isDisabled: Bool = false,
     help: LocalizedStringResource? = nil,
-    tint: SwiftUI.Color? = nil,
+    tint: (any ShapeStyle)? = nil,
     width: CGFloat? = nil,
     height: CGFloat? = nil,
     @ViewBuilder extraContent: @escaping () -> Content = { EmptyView() }
@@ -99,7 +99,7 @@ public struct MButton<Content: View>: View {
     isBusy: Bool = false,
     isDisabled: Bool = false,
     help: LocalizedStringResource? = nil,
-    tint: SwiftUI.Color? = nil,
+    tint: (any ShapeStyle)? = nil,
     width: CGFloat? = nil,
     height: CGFloat? = nil,
     @ViewBuilder extraContent: @escaping () -> Content = { EmptyView() }
@@ -140,7 +140,7 @@ public struct MButton<Content: View>: View {
       isBusy: effectiveIsBusy,
       isDisabled: isDisabled,
       help: help,
-      tint: tint,
+      tint: tint.map { AnyShapeStyle($0) },
       width: width,
       height: height
     )
@@ -164,11 +164,7 @@ public struct MButton<Content: View>: View {
           self.action?()
         }
       } label: {
-        presentation.label(
-          spinnerRotation: spinnerRotation,
-          isHovering: isHovering,
-          extraContent: extraContent
-        )
+        presentation.label(spinnerRotation: spinnerRotation, extraContent: extraContent)
       }
       .mButtonAppearance(presentation, isHovering: $isHovering)
     } else {
@@ -177,21 +173,15 @@ public struct MButton<Content: View>: View {
   }
 }
 
-fileprivate struct ActiveOutlineModifier<S: Shape>: ViewModifier {
+fileprivate struct ActiveOutlineModifier<S: Shape, Style: ShapeStyle>: ViewModifier {
   let isActive: Bool
-  let color: Color
+  let style: Style
   let shape: S
-
-  init(isActive: Bool, color: Color, shape: S) {
-    self.isActive = isActive
-    self.color = color
-    self.shape = shape
-  }
 
   func body(content: Content) -> some View {
     content.padding(1.5)
       .overlay(
-        shape.stroke(isActive ? color.opacity(0.3) : Color.clear, lineWidth: 3)
+        shape.stroke(style, lineWidth: 3).opacity(isActive ? 0.3 : 0)
           .animation(.easeInOut(duration: 0.2), value: isActive)
       )
   }
@@ -200,9 +190,9 @@ fileprivate struct ActiveOutlineModifier<S: Shape>: ViewModifier {
 extension View {
   public func activeOutline<S: Shape>(
     _ isActive: Bool,
-    _ color: Color = Color.accentColor,
+    _ style: some ShapeStyle = .tint,
     shape: S
   ) -> some View {
-    self.modifier(ActiveOutlineModifier(isActive: isActive, color: color, shape: shape))
+    self.modifier(ActiveOutlineModifier(isActive: isActive, style: style, shape: shape))
   }
 }

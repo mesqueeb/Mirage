@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Customize the accent color of a share button.
+/// Inherit a tint or override it with a color or gradient.
 public struct MShareButton_Tint: View {
   public init() {}
 
@@ -8,10 +8,31 @@ public struct MShareButton_Tint: View {
 
   public var body: some View {
     VStack(spacing: Space.sm) {
-      MShareButton(item: item, preview: SharePreview("Mirage"), kind: .primary, label: "Indigo", icon: "square.and.arrow.up", tint: .indigo)
-      MShareButton(item: item, preview: SharePreview("Mirage"), kind: .primary, label: "Green", icon: "square.and.arrow.up", tint: .green)
-      MShareButton(item: item, preview: SharePreview("Mirage"), kind: .primary, label: "Orange", icon: "square.and.arrow.up", tint: .orange)
+      MShareButton(
+        item: item,
+        preview: SharePreview("Mirage"),
+        kind: .primary,
+        label: "Inherited",
+        icon: "square.and.arrow.up"
+      )
+      MShareButton(
+        item: item,
+        preview: SharePreview("Mirage"),
+        kind: .primary,
+        label: "Green",
+        icon: "square.and.arrow.up",
+        tint: .green
+      )
+      MShareButton(
+        item: item,
+        preview: SharePreview("Mirage"),
+        kind: .primary,
+        label: "Gradient",
+        icon: "square.and.arrow.up",
+        tint: LinearGradient(colors: [.purple, .blue], startPoint: .leading, endPoint: .trailing)
+      )
     }
+    .tint(.indigo)
   }
 }
 

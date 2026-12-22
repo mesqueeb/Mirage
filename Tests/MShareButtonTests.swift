@@ -32,7 +32,7 @@ import Testing
     #expect(button.icon == "square.and.arrow.up")
     #expect(button.isActive)
     #expect(button.isDisabled)
-    #expect(button.tint == .green)
+    #expect(button.tint as? Color == .green)
     #expect(button.width == 60)
     #expect(button.height == 44)
   }
